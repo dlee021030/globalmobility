@@ -8,267 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#FFFFFF;
-  --mist:#F1F3F2;
-  --ink:#1B232B;
-  --muted:#5B6670;
-  --line:#D8DDE1;
-  --slate:#29313A;
-  --slate-2:#20272E;
-  --sign:#F5C02E;
-  --serif:"Newsreader", Georgia, "Times New Roman", serif;
-  --sans:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --wrap:1180px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);font-size:18px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-img,svg{display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
-
-/* type */
-h1,h2,.serif{font-family:var(--serif);font-weight:300;letter-spacing:-0.02em}
-h1{font-size:clamp(46px,7.4vw,98px);line-height:1.0}
-h2{font-size:clamp(36px,4.6vw,62px);line-height:1.05}
-h3{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-0.005em}
-.lede{font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--muted);max-width:40ch}
-.small{font-size:15px;color:var(--muted)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s}
-.btn-solid{background:var(--ink);color:#fff}
-.btn-solid:hover{background:#000}
-.btn-line{background:transparent;color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:#fff}
-.on-dark .btn-line{border-color:#fff;color:#fff}
-.on-dark .btn-line:hover{background:#fff;color:var(--ink)}
-.btn-sign{background:var(--sign);border-color:var(--sign);color:var(--ink)}
-.btn-sign:hover{background:#ffd24f}
-
-/* signage tag */
-.tag{display:inline-flex;align-items:center;gap:8px;background:var(--sign);color:var(--ink);font:700 15px/1 var(--sans);padding:9px 12px;border-radius:6px;white-space:nowrap}
-.tag b{font-size:20px;letter-spacing:.02em}
-.tag span{font-weight:500}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(216,221,225,.7)}
-.nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
-.brand{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-0.01em;text-decoration:none;margin-right:auto}
-.nav ul{display:flex;gap:28px;list-style:none}
-.nav ul a{font-size:15px;font-weight:500;text-decoration:none;color:var(--muted)}
-.nav ul a:hover{color:var(--ink)}
-.nav .btn{height:38px;padding:0 18px;font-size:14px}
-
-/* hero */
-.hero{text-align:center;padding:96px 0 0}
-.hero h1{margin:0 auto}
-.hero h1 span{display:block}
-.hero .lede{margin:28px auto 0;max-width:46ch}
-.hero .actions{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
-.stage{position:relative;margin:64px auto 0;max-width:var(--wrap);background:var(--mist);border-radius:36px;height:620px;overflow:hidden}
-.route{position:absolute;inset:0;width:100%;height:100%}
-.route path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 9;stroke-linecap:round;opacity:.55}
-.route .reveal{stroke:var(--mist);stroke-width:6;stroke-dasharray:1400;stroke-dashoffset:0;opacity:1;animation:draw 1.8s .3s cubic-bezier(.6,.1,.3,1) forwards}
-@keyframes draw{to{stroke-dashoffset:-1400}}
-.stage .tag{position:absolute;top:120px}
-.tag.from{left:7%}
-.tag.to{right:7%}
-.stage .tag small{display:block;font:500 13px/1.2 var(--sans);margin-top:4px}
-.city{position:absolute;top:168px;font-size:15px;color:var(--muted)}
-.city.from{left:7%}
-.city.to{right:7%;text-align:right}
-
-/* phone */
-.phone{position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);width:330px;height:640px;background:var(--ink);border-radius:52px;padding:12px;box-shadow:0 40px 80px -30px rgba(27,35,43,.45)}
-.screen{background:#fff;border-radius:41px;height:100%;padding:22px 22px 0;text-align:left;overflow:hidden}
-.status{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:0 8px}
-.island{width:108px;height:30px;background:var(--ink);border-radius:20px;margin:-22px auto 0;position:relative;top:-2px}
-.app-top{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:var(--muted)}
-.app-top .serif{font-size:17px;color:var(--ink);letter-spacing:0}
-.screen h4{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-0.015em;margin-top:14px;line-height:1.1}
-.screen .trip{font-size:14px;color:var(--muted);margin-top:4px}
-.checks{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
-.checks li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
-.tick{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:1px;transition:background .35s,border-color .35s}
-.tick svg{opacity:0;transition:opacity .35s}
-.checks li.done .tick{background:var(--sign);border-color:var(--sign)}
-.checks li.done .tick svg{opacity:1}
-.checks strong{display:block;font-size:15px;font-weight:600;line-height:1.3}
-.checks span{font-size:13px;color:var(--muted)}
-.xfer{margin-top:16px;background:var(--mist);border-radius:18px;padding:14px 16px}
-.xfer .row{display:flex;justify-content:space-between;align-items:baseline}
-.xfer .amt{font-family:var(--serif);font-size:24px}
-.xfer .bar{height:5px;background:var(--line);border-radius:3px;margin:10px 0 6px;overflow:hidden}
-.xfer .bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width 1.2s ease}
-.xfer.go .bar i{width:78%}
-.xfer .steps{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-.stage-note{text-align:center;margin-top:18px}
-
-/* sections */
-section{padding:128px 0}
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
-.split .lede{max-width:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px}
-.stat{border-left:1px solid var(--line);padding:4px 28px 0}
-.stat:first-child{border-left:0;padding-left:0}
-.stat .num{font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.2vw,56px);line-height:1;letter-spacing:-0.02em;white-space:nowrap}
-.stat p{margin-top:14px;font-size:16px;color:var(--muted);max-width:22ch}
-
-/* how it works */
-.dark{background:var(--slate);color:#fff}
-.dark .lede{color:#B9C1C8}
-.how-head{display:flex;justify-content:space-between;align-items:end;gap:48px;flex-wrap:wrap}
-.journey{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:80px;position:relative}
-.journey::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 4px,transparent 4px 12px)}
-.journey li{position:relative}
-.journey .tag{font-size:18px;padding:0;width:44px;height:44px;justify-content:center;border-radius:8px}
-.journey h3{margin-top:28px;font-size:22px}
-.journey ul{list-style:none;margin-top:14px}
-.journey ul li{font-size:16px;color:#C9D0D6;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
-
-/* app tiles */
-.center{text-align:center}
-.center .lede{margin:22px auto 0}
-.tiles{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:72px}
-.tiles .tile:nth-child(3){grid-column:1}
-.tiles.row2{grid-template-columns:1fr 1.3fr;margin-top:20px}
-.tile{background:var(--mist);border-radius:28px;padding:40px;min-height:420px;display:flex;flex-direction:column;overflow:hidden}
-.tile h3{font-size:24px}
-.tile p{color:var(--muted);margin-top:8px;max-width:34ch;font-size:17px}
-.tile .art{margin-top:auto;padding-top:36px}
-.card{width:min(100%,380px);aspect-ratio:1.586;background:var(--slate);border-radius:18px;padding:22px 24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);margin:0 auto 6px;box-shadow:0 30px 50px -28px rgba(27,35,43,.6)}
-.card .top{display:flex;justify-content:space-between;align-items:center}
-.card .serif{font-size:20px;letter-spacing:0}
-.chip{width:42px;height:32px;border-radius:6px;background:var(--sign)}
-.card .bottom{display:flex;justify-content:space-between;align-items:end;font-size:15px;color:#C9D0D6}
-.card .bottom b{color:#fff;font-weight:500;letter-spacing:.08em}
-.mini{background:#fff;border-radius:18px;padding:18px 20px}
-.mini + .mini{margin-top:12px}
-.mini .row{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-.mini .row span{color:var(--muted);font-size:14px}
-.signal{display:flex;gap:4px;align-items:end;height:20px}
-.signal i{width:5px;background:var(--ink);border-radius:2px}
-.track{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px}
-.track li{font-size:13px;color:var(--muted);padding-top:12px;border-top:3px solid var(--ink)}
-.track li.next{border-top-color:var(--line)}
-.track li strong{display:block;color:var(--ink);font-size:14px;font-weight:600}
-.cover{list-style:none}
-.cover li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
-.cover li:last-child{border-bottom:0}
-.cover em{font-style:normal;font-size:14px;font-weight:600;background:var(--sign);padding:2px 9px;border-radius:5px}
-
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--line)}
-.plan{padding:40px 36px 44px;border-left:1px solid var(--line)}
-.plan:first-child{border-left:0;padding-left:0}
-.plan.feature{background:var(--slate);color:#fff;border-left:0;border-radius:0 0 24px 24px;padding-left:36px}
-.plan .name{display:flex;justify-content:space-between;align-items:center;min-height:32px}
-.plan .name h3{font-size:22px}
-.plan .tag{font-size:13px;padding:6px 10px}
-.price{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;margin-top:24px;letter-spacing:-0.02em}
-.price small{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
-.plan.feature .price small,.plan.feature .for{color:#B9C1C8}
-.for{font-size:15px;color:var(--muted);margin-top:10px;min-height:24px}
-.plan ul{list-style:none;margin-top:28px}
-.plan ul li{padding:11px 0;border-top:1px solid var(--line);font-size:16px}
-.plan.feature ul li{border-top-color:rgba(255,255,255,.14)}
-
-/* students */
-.mist{background:var(--mist)}
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;margin-top:72px}
-.quotes figure:first-child{grid-column:1/-1}
-.quotes figure:first-child blockquote{max-width:24ch}
-blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,34px);line-height:1.25;letter-spacing:-0.01em}
-.quotes figure:first-child blockquote{font-size:clamp(34px,4.4vw,58px);line-height:1.1}
-figcaption{margin-top:18px;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:12px}
-figcaption::before{content:"";width:28px;height:2px;background:var(--sign)}
-
-/* team */
-.team{display:grid;grid-template-columns:1fr 1fr;margin-top:64px;border-top:1px solid var(--line)}
-.person{padding:40px 48px 0 0}
-.person + .person{border-left:1px solid var(--line);padding-left:48px}
-.person .serif{font-size:40px;line-height:1.1}
-.person .role{font-weight:600;margin-top:8px}
-.person p{color:var(--muted);margin-top:14px;max-width:40ch}
-
-/* closing */
-.closing{text-align:center;padding:136px 0 120px}
-.closing h2{max-width:22ch;margin:0 auto}
-.closing .lede{margin:24px auto 0;max-width:48ch}
-.closing .actions{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-footer{background:var(--slate-2);color:#9AA4AD;font-size:14px;padding:36px 0 44px}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer p{max-width:62ch}
-footer .serif{color:#fff;font-size:20px;letter-spacing:0}
-
-/* responsive */
-@media (max-width:980px){
-  .nav ul{display:none}
-  .split{grid-template-columns:1fr;gap:28px}
-  .stats{grid-template-columns:1fr 1fr;row-gap:48px}
-  .stat:nth-child(3){border-left:0;padding-left:0}
-  .journey{grid-template-columns:1fr 1fr;row-gap:56px}
-  .journey::before{display:none}
-  .tiles,.tiles.row2{grid-template-columns:1fr}
-  .tiles .tile:nth-child(3){grid-column:auto}
-  .plans{grid-template-columns:1fr;border-top:0}
-  .plan,.plan:first-child{border-left:0;padding:36px 0;border-top:1px solid var(--line)}
-  .plan.feature{border-radius:24px;padding:36px 28px}
-  .stage .tag{top:56px}.city{top:104px}
-}
-@media (max-width:640px){
-  body{font-size:17px}
-  .wrap{padding:0 22px}
-  section{padding:88px 0}
-  .hero{padding-top:64px}
-  .stage{border-radius:28px;height:560px;margin-left:12px;margin-right:12px}
-  .phone{transform:translateX(-50%) scale(.86);transform-origin:bottom center;bottom:-80px}
-  .tag.from,.city.from{left:22px}.tag.to,.city.to{right:22px}
-  .stage .tag{top:28px}.city{top:76px;font-size:13px}
-  .stats{grid-template-columns:1fr}
-  .stat,.stat:first-child{border-left:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
-  .journey{grid-template-columns:1fr}
-  .tile{padding:28px;min-height:0}
-  .quotes{grid-template-columns:1fr;gap:48px}
-  .team{grid-template-columns:1fr}
-  .person,.person + .person{padding:32px 0 0;border-left:0}
-  .person + .person{margin-top:32px;border-top:1px solid var(--line)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .route .reveal{animation:none;display:none}
-  .tick,.tick svg,.xfer .bar i{transition:none}
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Global Mobility</a>
-    <ul>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#app">The app</a></li>
-      <li><a href="#plans">Plans</a></li>
-      <li><a href="#students">Students</a></li>
-      <li><a href="#team">Team</a></li>
-    </ul>
-    <a class="btn btn-solid" href="#plans">See plans</a>
+    <a class="brand" href="index.html" aria-current="page">Global Mobility</a>
+    <ul><li><a href="how-it-works.html">How it works</a></li><li><a href="plans.html">Plans</a></li><li><a href="students.html">Students</a></li><li><a href="team.html">Team</a></li></ul>
+    <a class="btn btn-solid" href="plans.html">See plans</a>
   </div>
 </nav>
-
-<main id="top">
-  <header class="hero">
+<main>
+<header class="hero">
     <div class="wrap">
       <h1><span>Step off the plane.</span> <span>Everything just works.</span></h1>
       <p class="lede">One membership for international students: your US account, card, phone data and protection, all set up before you fly.</p>
       <div class="actions">
-        <a class="btn btn-solid" href="#how">See how it works</a>
-        <a class="btn btn-line" href="#plans">Compare plans</a>
+        <a class="btn btn-solid" href="how-it-works.html">See how it works</a>
+        <a class="btn btn-line" href="plans.html">Compare plans</a>
       </div>
     </div>
 
@@ -320,181 +77,24 @@ footer .serif{color:#fff;font-size:20px;letter-spacing:0}
     </div>
   </section>
 
-  <section id="how" class="dark on-dark">
-    <div class="wrap">
-      <div class="how-head">
-        <h2>One account, from home to campus and wherever's next.</h2>
-        <p class="lede">Set it up with your passport before you leave. It keeps working when you move on.</p>
-      </div>
-      <ol class="journey">
-        <li>
-          <span class="tag" aria-hidden="true">1</span>
-          <h3>Before you leave</h3>
-          <ul><li>Open your account with a passport</li><li>Card ships to campus</li><li>Get your US number and data</li></ul>
-        </li>
-        <li>
-          <span class="tag" aria-hidden="true">2</span>
-          <h3>When you land</h3>
-          <ul><li>Data works at the gate</li><li>Pay from day one</li><li>A 30-day setup checklist</li></ul>
-        </li>
-        <li>
-          <span class="tag" aria-hidden="true">3</span>
-          <h3>While you're there</h3>
-          <ul><li>Money from home, fast and tracked</li><li>Hold dollars and your home currency</li><li>Start building US credit</li></ul>
-        </li>
-        <li>
-          <span class="tag" aria-hidden="true">4</span>
-          <h3>Wherever's next</h3>
-          <ul><li>Same account for trips, internships and OPT</li><li>New eSIM in a tap</li><li>Your membership moves with you</li></ul>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="app">
-    <div class="wrap">
-      <div class="center">
-        <h2>Everything for day one, in one app.</h2>
-        <p class="lede">Four things new students usually set up with four different companies.</p>
-      </div>
-
-      <div class="tiles">
-        <article class="tile">
-          <h3>US account and debit card</h3>
-          <p>Open it from home with your passport. No foreign fees when you pay.</p>
-          <div class="art" aria-hidden="true">
-            <div class="card">
-              <div class="top"><span class="serif">Global Mobility</span><span class="chip"></span></div>
-              <div class="bottom"><span>Debit</span><b>•••• 2041</b></div>
-            </div>
-          </div>
-        </article>
-        <article class="tile">
-          <h3>Phone data and a US number</h3>
-          <p>An eSIM that connects when the plane lands.</p>
-          <div class="art" aria-hidden="true">
-            <div class="mini"><div class="row"><strong>Connected</strong><span class="signal"><i style="height:6px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:20px"></i></span></div></div>
-            <div class="mini"><div class="row"><strong>(585) 555‑0142</strong><span>Your US number</span></div></div>
-          </div>
-        </article>
-      </div>
-      <div class="tiles row2">
-        <article class="tile">
-          <h3>Money from home, tracked</h3>
-          <p>See every step of a transfer, from your parents' bank to your card.</p>
-          <div class="art" aria-hidden="true">
-            <div class="mini">
-              <div class="row"><strong>Tuition, spring term</strong><span>₩6,800,000</span></div>
-              <ol class="track"><li><strong>Sent</strong>Mon 9:02</li><li><strong>Converted</strong>Mon 9:05</li><li class="next"><strong>Arriving</strong>Today</li></ol>
-            </div>
-          </div>
-        </article>
-        <article class="tile">
-          <h3>Protection that starts at departure</h3>
-          <p>Cover for your phone, purchases and trips, in the same membership.</p>
-          <div class="art" aria-hidden="true">
-            <div class="mini">
-              <ul class="cover">
-                <li>Phone <em>Active</em></li>
-                <li>Purchases <em>Active</em></li>
-                <li>Trip <em>Active</em></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="plans" style="padding-top:40px">
-    <div class="wrap">
-      <div class="split">
-        <h2>Free to join. Upgrade when it helps.</h2>
-        <p class="lede">The account is free. Plus adds the extras for living abroad, and the Travel Pass covers one trip at a time.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <div class="name"><h3>Free account</h3></div>
-          <div class="price">$0</div>
-          <p class="for">For every student</p>
-          <ul><li>US account and debit card</li><li>Currency exchange and transfers</li><li>No foreign fees on our card</li><li>Arrival checklist</li></ul>
-        </div>
-        <div class="plan feature">
-          <div class="name"><h3>Plus</h3><span class="tag">Most popular</span></div>
-          <div class="price">$9.99<small>/ month</small></div>
-          <p class="for">or $99 a year</p>
-          <ul><li>No exchange fees</li><li>Cheaper transfers from home</li><li>3 GB travel data every quarter</li><li>Phone, purchase and trip protection</li></ul>
-        </div>
-        <div class="plan">
-          <div class="name"><h3>Travel Pass</h3></div>
-          <div class="price">$14.99<small>/ 30 days</small></div>
-          <p class="for">For anyone going abroad, from 2028</p>
-          <ul><li>No card fees for one trip</li><li>eSIM data</li><li>Travel cover</li><li>Pay only in the months you travel</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="students" class="mist">
-    <div class="wrap">
-      <div class="split">
-        <h2>What students told us.</h2>
-        <p class="lede">We interviewed Korean international students at the University of Rochester. The biggest pain wasn't fees. It was waiting and not knowing.</p>
-      </div>
-      <div class="quotes">
-        <figure>
-          <blockquote>“For me the fees aren't the main problem. It's the time, the waiting, and the declined cards.”</blockquote>
-          <figcaption>3rd-year undergraduate, economics</figcaption>
-        </figure>
-        <figure>
-          <blockquote>“When my parents send tuition money and I can't see it for days, it's really stressful.”</blockquote>
-          <figcaption>Master's student, data science</figcaption>
-        </figure>
-        <figure>
-          <blockquote>“I wish there were one platform where international students could manage their money across countries.”</blockquote>
-          <figcaption>4th-year undergraduate, business</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="team">
-    <div class="wrap">
-      <h2>The team.</h2>
-      <div class="team">
-        <div class="person">
-          <div class="serif">Derek Lee</div>
-          <div class="role">Co-founder, product</div>
-          <p>Built this first prototype of the app and its pricing.</p>
-        </div>
-        <div class="person">
-          <div class="serif">Sungbin Won</div>
-          <div class="role">Co-founder, business and partnerships</div>
-          <p>An international student from South Korea, talking with students at Rochester about their first month in the US.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing dark on-dark">
-    <div class="wrap">
-      <h2>Launching fall 2027 with partner universities.</h2>
-      <p class="lede">We start with Korean students coming to the US, then open to every international student and anyone going abroad.</p>
-      <div class="actions">
-        <a class="btn btn-sign" href="#plans">See plans</a>
-        <a class="btn btn-line" href="#top">Back to top</a>
-      </div>
-    </div>
-  </section>
+  <section id="explore" style="padding-top:0">
+  <div class="wrap">
+    <h2>See how it fits together.</h2>
+    <ul class="explore">
+      <li><a href="how-it-works.html"><span class="serif">How it works</span><p>From the day you apply to wherever's next, and what's in the app.</p></a></li>
+      <li><a href="plans.html"><span class="serif">Plans</span><p>A free account, Plus at $9.99 a month, and a Travel Pass.</p></a></li>
+      <li><a href="students.html"><span class="serif">Students</span><p>What Korean students at Rochester told us in interviews.</p></a></li>
+      <li><a href="team.html"><span class="serif">Team</span><p>Who's building Global Mobility, and when it launches.</p></a></li>
+    </ul>
+  </div>
+</section>
 </main>
-
 <footer>
   <div class="wrap">
     <span class="serif">Global Mobility</span>
     <p>A student concept project by Derek Lee and Sungbin Won for ENT 101 at the University of Rochester. Not a live financial service; planned banking would be provided by a licensed partner bank.</p>
   </div>
 </footer>
-
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
