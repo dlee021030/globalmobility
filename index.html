@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Mobility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product site, confident and calm
+   IDEA a boarding pass: everything checked and ready before departure
+   PICTURE a phone showing the "ready for arrival" screen beside a boarding-pass card
+   COLOUR white ground, deep ink, one strong blue, coral accent for the one thing that matters
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT laptop: title band over a wide hero with phone right of copy; phone: title, phone, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1320);--ink:light-dark(#0e1b2c,#eef2f8);--mute:light-dark(#4a5668,#a9b4c6);--blue:#2457f5;--tint:light-dark(#e9eefe,#16234a);--line:light-dark(#d9dfe8,#24314a);--card:light-dark(#f4f6f9,#121c2d);--coral:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--blue)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:6px 0}
+.links a:hover{color:var(--ink)}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 16l20-8-6 12-3-6-6-2"/></svg></i>Global Mobility</a>
+  <div class="links"><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#heard">What students told us</a><a href="#team">Team</a></div>
+</div></nav>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--tint),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800}
+.hero h1 span{color:var(--blue)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;color:var(--mute);font-size:15px}
+.facts b{display:block;color:var(--ink);font-size:22px}
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.phone{width:min(300px,78vw);border-radius:40px;padding:12px;background:#0e1b2c;box-shadow:0 30px 60px -30px rgba(14,27,44,.55)}
+.screen{border-radius:30px;background:#fff;color:#0e1b2c;padding:18px 16px 20px;font-size:14px}
+.sb{display:flex;justify-content:space-between;font-weight:700;font-size:12px;margin-bottom:14px}
+.screen h3{font-size:20px;margin:2px 0 4px}
+.screen .sub{color:#4a5668;font-size:13px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f4f6f9;margin-top:8px}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;background:#2457f5;display:grid;place-items:center}
+.row small{display:block;color:#4a5668;font-size:12px}
+.wire{margin-top:12px;padding:12px;border-radius:14px;background:#e9eefe}
+.wire .amt{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.bar{height:6px;border-radius:9px;background:#c9d3ee;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:78%;background:#2457f5;border-radius:9px;animation:fill 2.4s ease-out}
+@keyframes fill{from{width:10%}}
+.pass{position:absolute;left:0;bottom:24px;width:min(250px,60vw);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -24px rgba(14,27,44,.5);font-size:13px}
+.pass .route{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:24px;margin:2px 0}
+.pass .route span{flex:1;border-top:2px dashed var(--line);margin:0 10px}
+.pass .ok{color:var(--coral);font-weight:800}
+.sample{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:auto;padding-bottom:110px}.pass{left:50%;transform:translateX(-50%);bottom:0}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Step off the plane. <span>Everything just works.</span></h1>
+    <p class="lead">One membership for international students: your US account, card, phone data and protection, set up before you fly. Money from home arrives fast, and you can see where it is.</p>
+    <div class="cta"><a class="btn solid" href="#how">See how it works</a><a class="btn" href="#plans">Plans</a></div>
+    <div class="facts"><div><b>Before you fly</b>account open with your passport</div><div><b>Day one</b>card, data and US number ready</div><div><b>$0</b>foreign fees on our card</div></div>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><span>Global Mobility</span></div>
+      <h3>Ready for arrival</h3>
+      <p class="sub">ICN → ROC · Fall semester</p>
+      <div class="row"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg></span><div>US account and card<small>Card waiting at campus mail</small></div></div>
+      <div class="row"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg></span><div>Phone data and US number<small>Works the moment you land</small></div></div>
+      <div class="row"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg></span><div>Travel and phone protection<small>Active from departure</small></div></div>
+      <div class="wire"><div class="amt"><span>From Mom</span><span>$1,000</span></div><div class="bar"><i></i></div><small>Arriving today · tracked every step</small></div>
+    </div></div>
+    <div class="pass"><div>Boarding · Seoul to Rochester</div><div class="route">ICN<span></span>ROC</div><div>Money, phone, cover: <span class="ok">all set</span></div></div>
+  </div>
+  <p class="sample" style="grid-column:1/-1">App screens are a concept design with sample data.</p>
+</div></header>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:28px}
+.why div{background:var(--card);border-radius:20px;padding:22px}
+.why b{display:block;font-size:34px;font-weight:800;color:var(--blue);line-height:1.1}
+.why p{color:var(--mute);margin-top:6px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Moving abroad shouldn't start with a week of setup</h2>
+  <p class="lead">New international students juggle a bank, money transfers, a phone plan and insurance from different companies, and most of it can't be done before they land.</p>
+  <div class="why">
+    <div><b>5</b><p>separate providers to set up before the first class</p></div>
+    <div><b>2–4 days</b><p>for a wire from home to arrive, often with no way to track it</p></div>
+    <div><b>1–3%</b><p>fee on every purchase with a card from home</p></div>
+    <div><b>$0</b><p>US credit history on arrival, without an SSN</p></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:s}
+.step{border-top:4px solid var(--blue);padding-top:16px}
+.step:nth-child(4){border-color:var(--coral)}
+.step h3{font-size:20px;margin-bottom:8px}
+.step ul{margin:0;padding-left:18px;color:var(--mute)}
+.step li{margin:4px 0}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how" style="background:var(--card)"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">One account that moves with you, from your home country to campus and wherever's next.</p>
+  <div class="steps">
+    <div class="step"><h3>Before you leave</h3><ul><li>Open your account with a passport</li><li>Card ships to campus</li><li>Get your US number and data</li></ul></div>
+    <div class="step"><h3>When you land</h3><ul><li>Data works at the gate</li><li>Pay from day one</li><li>A 30-day setup checklist</li></ul></div>
+    <div class="step"><h3>While you're there</h3><ul><li>Money from home, fast and tracked</li><li>Hold dollars and your home currency</li><li>Start building US credit</li></ul></div>
+    <div class="step"><h3>Wherever's next</h3><ul><li>Same account for trips, internships and OPT</li><li>New eSIM in a tap</li><li>Your membership moves with you</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--blue);background:var(--tint)}
+.plan h3{font-size:20px}
+.price{font-size:40px;font-weight:800;margin:10px 0 2px;white-space:nowrap}
+.price small{font-size:16px;font-weight:600;color:var(--mute)}
+.plan .who{color:var(--mute);font-size:15px;margin-bottom:14px}
+.plan ul{margin:0;padding-left:18px}
+.plan li{margin:6px 0}
+.tag{align-self:flex-start;background:var(--coral);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plans"><div class="wrap">
+  <h2>Free to join. Upgrade when it helps.</h2>
+  <p class="lead">The account is free. Plus adds the extras for living abroad, and the Travel Pass covers one trip at a time.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free account</h3><div class="price">$0</div><p class="who">For every student</p><ul><li>US account and debit card</li><li>Currency exchange and transfers</li><li>No foreign fees on our card</li><li>Arrival checklist</li></ul></div>
+    <div class="plan best"><span class="tag">Most popular</span><h3>Plus</h3><div class="price">$9.99<small> / month</small></div><p class="who">or $99 a year</p><ul><li>No exchange fees</li><li>Cheaper transfers from home</li><li>3 GB travel data every quarter</li><li>Phone, purchase and trip protection</li></ul></div>
+    <div class="plan" id="travel"><h3>Travel Pass</h3><div class="price">$14.99<small> / 30 days</small></div><p class="who">For anyone going abroad (from 2028)</p><ul><li>No card fees for one trip</li><li>eSIM data</li><li>Travel cover</li><li>Pay only in the months you travel</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.quote{background:#0e1b2c;color:#eef2f8;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.quote p{font-size:18px;font-weight:600;line-height:1.45}
+.quote span{color:#a9b4c6;font-size:14px}
+@media(max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="heard" style="background:var(--tint)"><div class="wrap">
+  <h2>What students told us</h2>
+  <p class="lead">We interviewed Korean international students at the University of Rochester. The biggest pain wasn't fees. It was waiting and not knowing.</p>
+  <div class="quotes">
+    <div class="quote"><p>“For me the fees aren't the main problem. It's the time, the waiting, and the declined cards.”</p><span>3rd-year undergraduate, economics</span></div>
+    <div class="quote"><p>“When my parents send tuition money and I can't see it for days, it's really stressful.”</p><span>Master's student, data science</span></div>
+    <div class="quote"><p>“I wish there were one platform where international students could manage their money across countries.”</p><span>4th-year undergraduate, business</span></div>
+  </div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.person{border:1px solid var(--line);border-radius:22px;padding:24px}
+.person h3{font-size:24px}
+.person .role{color:var(--blue);font-weight:700;margin:4px 0 10px}
+.person p{color:var(--mute)}
+@media(max-width:700px){.team{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <h2>The team</h2>
+  <div class="team">
+    <div class="person"><h3>Derek Lee</h3><div class="role">Co-founder · Product</div><p>Built this first prototype of the app and pricing.</p></div>
+    <div class="person"><h3>Sungbin Won</h3><div class="role">Co-founder · Business &amp; Partnerships</div><p>An international student from South Korea, talking with students at Rochester about their first month in the US.</p></div>
+  </div>
+</div></section>
+
+<style>
+.close{background:#0e1b2c;color:#eef2f8;text-align:center}
+.close h2{font-size:clamp(30px,4.4vw,48px)}
+.close .lead{color:#a9b4c6;margin:14px auto 0}
+.close .btn{margin-top:26px;color:#fff;border-color:#fff}
+footer{background:#0e1b2c;color:#a9b4c6;font-size:14px;border-top:1px solid #24314a;padding:24px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+</style>
+<section class="band close"><div class="wrap">
+  <h2>Launching fall 2027 with partner universities</h2>
+  <p class="lead">We start with Korean students coming to the US, then open to every international student and anyone going abroad.</p>
+  <a class="btn" href="#top">Back to top</a>
+</div></section>
+<footer><div class="wrap">
+  <span>Global Mobility · Derek Lee and Sungbin Won · ENT 101, University of Rochester</span>
+  <span>A student concept project, not a live financial service. Planned banking would be provided by a licensed partner bank.</span>
+</div></footer>
+
+</body>
+</html>
