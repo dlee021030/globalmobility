@@ -191,7 +191,7 @@ figcaption::before{content:"";width:28px;height:2px;background:var(--sign)}
 .closing .lede{margin:24px auto 0;max-width:48ch}
 .closing .actions{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 footer{background:var(--slate-2);color:#9AA4AD;font-size:14px;padding:36px 0 44px}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .wrap{display:block}
 footer p{max-width:62ch}
 footer .serif{color:#fff;font-size:20px;letter-spacing:0}
 
@@ -233,6 +233,13 @@ footer .serif{color:#fff;font-size:20px;letter-spacing:0}
   .tick,.tick svg,.xfer .bar i{transition:none}
 }
 
+/* footer */
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer a{text-decoration:none}
+.foot-links{list-style:none;display:flex;gap:28px;flex-wrap:wrap}
+.foot-links a{color:#C9D0D6;font-size:15px}
+.foot-links a:hover{color:#fff}
+footer .copy{margin-top:12px}
 /* multi-page */
 .page-head{padding:104px 0 72px}
 .page-head h1{font-size:clamp(44px,6vw,80px);max-width:16ch}
