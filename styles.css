@@ -286,3 +286,31 @@ footer .copy{margin-top:12px}
   .explore li a,.explore li:first-child a{padding:24px 0}
   .next .go{width:52px;height:52px}
 }
+
+/* 3D card */
+.card3d{--sx:50%;width:min(100%,380px);aspect-ratio:1.586;margin:0 auto;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:18px}
+.card3d.grab{cursor:grabbing}
+.card-rot{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.card3d .face,.card3d .slice{position:absolute;inset:0;border-radius:18px}
+.card3d .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#fff;background:var(--slate)}
+.card3d .front{transform:translateZ(2px);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.card3d .back{transform:rotateY(180deg) translateZ(2px);padding:0;background:#2F3842}
+.card3d .slice{background:#1A2026;transform:translateZ(var(--z))}
+.card3d .top{display:flex;justify-content:space-between;align-items:center}
+.card3d .top .serif{font-size:20px;letter-spacing:0}
+.card3d .tap{color:#C9D0D6}
+.card3d .chip{position:absolute;left:24px;top:42%;width:46px;height:35px;border-radius:7px;background:var(--sign)}
+.card3d .bottom{display:flex;justify-content:space-between;align-items:end;font-size:15px;color:#C9D0D6}
+.card3d .bottom b{color:#fff;font-weight:500;letter-spacing:.08em}
+.card3d .sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at var(--sx) 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.card3d .stripe{position:absolute;left:0;right:0;top:9%;height:20%;background:#11161B}
+.card3d .sig{position:absolute;left:6%;top:39%;width:62%;height:15%;background:#E9ECEE;border-radius:4px;display:flex;justify-content:flex-end;align-items:center;padding-right:10px}
+.card3d .sig b{color:var(--ink);font-weight:600;letter-spacing:.1em;font-size:14px;font-style:italic}
+.card3d .back p{position:absolute;left:6%;right:6%;top:60%;font-size:11px;line-height:1.4;color:#AEB7BF}
+.card3d .back-foot{position:absolute;left:6%;right:6%;bottom:9%;display:flex;justify-content:space-between;align-items:end;font-size:12px;color:#C9D0D6}
+.card3d .back-foot .serif{font-size:20px;color:#fff;letter-spacing:0}
+.card3d:focus-visible{outline:3px solid var(--sign);outline-offset:6px}
+.card-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.card-ctl .flip{font:600 14px/1 var(--sans);height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.card-ctl .flip:hover{background:var(--ink);color:#fff}
+.card-ctl .small{font-size:14px}
