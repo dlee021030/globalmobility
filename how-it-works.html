@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -58,7 +58,7 @@
           <h3>US account and debit card</h3>
           <p>Open it from home with your passport. No foreign fees when you pay.</p>
           <div class="art">
-            <div class="card3d" tabindex="0" role="img" aria-label="Global Mobility debit card, front and back. Drag, or use the arrow keys, to turn it.">
+            <div class="card3d" tabindex="0" role="img" aria-label="Global Mobility debit card, front and back. Click or tap to flip, drag or swipe to spin, or use the arrow keys.">
               <div class="card-rot">
                 <div class="face front">
                   <div class="top"><span class="serif">Global Mobility</span><svg class="tap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 5c2 3.6 2 8.4 0 12M11 3c2.8 5 2.8 11 0 16M15 1.5c3.6 6 3.6 13 0 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
@@ -78,7 +78,7 @@
             </div>
             <div class="card-ctl">
               <button type="button" class="flip">Flip card</button>
-              <span class="small">or drag to turn it</span>
+              <span class="small hint-mouse">or click to flip, drag to spin</span><span class="small hint-touch">or tap to flip, swipe to spin</span>
             </div>
           </div>
         </article>
@@ -158,16 +158,19 @@
     if(reduce||Math.abs(vy)<0.05){raf=null;return}
     ry+=vy; vy*=0.95; rx+=(8-rx)*0.08; draw(); raf=requestAnimationFrame(coast);
   }
-  box.addEventListener('pointerdown',function(e){ stopAll(); drag=true; lx=e.clientX; ly=e.clientY; vy=0; box.setPointerCapture(e.pointerId); box.classList.add('grab'); });
-  box.addEventListener('pointermove',function(e){ if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; vy=dx*0.6; ry+=vy; rx=Math.max(-28,Math.min(28,rx-dy*0.35)); draw(); });
-  function end(){ if(!drag) return; drag=false; box.classList.remove('grab'); raf=requestAnimationFrame(coast); }
+  var moved=0, sx=0, sy=0;
+  function flip(){ tween(Math.round((ry+180)/180)*180,800); }
+  box.addEventListener('pointerdown',function(e){ if(e.button>0) return; stopAll(); drag=true; moved=0; sx=lx=e.clientX; sy=ly=e.clientY; vy=0; try{box.setPointerCapture(e.pointerId)}catch(_){} box.classList.add('grab'); });
+  box.addEventListener('pointermove',function(e){ if(!drag) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)); vy=dx*0.6; ry+=vy; rx=Math.max(-28,Math.min(28,rx-dy*0.35)); draw(); });
+  function end(e){ if(!drag) return; drag=false; box.classList.remove('grab'); if(e.type==='pointerup' && moved<6){ flip(); return; } raf=requestAnimationFrame(coast); }
   box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+  box.addEventListener('lostpointercapture',function(e){ if(drag) end({type:'pointercancel'}); });
   box.addEventListener('keydown',function(e){
     if(e.key==='ArrowLeft'){e.preventDefault();tween(ry-45,350)}
     else if(e.key==='ArrowRight'){e.preventDefault();tween(ry+45,350)}
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();tween(ry+180,700)}
   });
-  document.querySelector('.card-ctl .flip').addEventListener('click',function(){ tween(Math.round((ry+180)/180)*180,800); });
+  document.querySelector('.card-ctl .flip').addEventListener('click',flip);
   draw();
   if(!reduce && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); setTimeout(function(){ if(!drag&&!anim&&!raf) tween(ry+360,1800) },300); } },{threshold:.6});

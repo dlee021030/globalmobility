@@ -314,3 +314,7 @@ footer .copy{margin-top:12px}
 .card-ctl .flip{font:600 14px/1 var(--sans);height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .card-ctl .flip:hover{background:var(--ink);color:#fff}
 .card-ctl .small{font-size:14px}
+.hint-touch{display:none}
+@media (hover:none) and (pointer:coarse){.hint-touch{display:inline}.hint-mouse{display:none}}
+.card3d,.card3d *{-webkit-tap-highlight-color:transparent}
+.card-rot{-webkit-transform-style:preserve-3d}
